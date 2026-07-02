@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quizzy — Online Quiz Application</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">QUIZ<span>ZY</span></div>
+    <div class="score-pill">
+      <span class="score-label">SCORE</span>
+      <span class="score-value" id="liveScore">0</span>
+    </div>
+  </header>
+
+  <main class="stage">
+
+    <!-- START SCREEN -->
+    <section class="screen start-screen" id="startScreen">
+      <p class="eyebrow">General Knowledge · 10 Questions</p>
+      <h1>How much do you<br>actually know?</h1>
+      <p class="lede">Ten questions. Fifteen seconds each. No looking things up.</p>
+      <button class="btn btn-primary" id="startBtn">Start the quiz</button>
+      <div class="rules">
+        <div class="rule"><span class="rule-num">01</span> One point per correct answer</div>
+        <div class="rule"><span class="rule-num">02</span> Timer runs out → question is skipped</div>
+        <div class="rule"><span class="rule-num">03</span> Your ticket prints at the end</div>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section class="screen quiz-screen" id="quizScreen" hidden>
+      <div class="progress-row">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text"><span id="qIndex">1</span> / <span id="qTotal">10</span></div>
+      </div>
+
+      <div class="timer-row">
+        <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+        <div class="timer-value" id="timerValue">15</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-number" id="qStamp">Q1</div>
+        <h2 class="q-text" id="questionText">Question text goes here</h2>
+        <div class="options" id="optionsList"></div>
+      </div>
+
+      <div class="quiz-footer">
+        <div class="feedback" id="feedback"></div>
+        <button class="btn btn-primary" id="nextBtn" disabled>Next question</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section class="screen result-screen" id="resultScreen" hidden>
+      <h1 class="result-title">Round complete</h1>
+      <div class="ticket">
+        <div class="ticket-top">
+          <span class="ticket-label">ADMIT ONE</span>
+          <span class="ticket-label">QUIZZY GK</span>
+        </div>
+        <div class="ticket-score">
+          <span id="finalScore">0</span><span class="ticket-outof">/10</span>
+        </div>
+        <div class="ticket-msg" id="resultMessage">Nice run.</div>
+        <div class="ticket-perf">
+          <div class="perf-hole"></div><div class="perf-hole"></div><div class="perf-hole"></div>
+          <div class="perf-hole"></div><div class="perf-hole"></div><div class="perf-hole"></div>
+          <div class="perf-hole"></div><div class="perf-hole"></div><div class="perf-hole"></div>
+        </div>
+        <div class="ticket-bottom">
+          <span id="ticketCode">QZ-0000</span>
+          <span id="ticketDate"></span>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="retryBtn">Try again</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">Built with HTML, CSS &amp; JavaScript</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
